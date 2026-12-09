@@ -2,7 +2,7 @@ CREATE TABLE Hospital (
     ID INT PRIMARY KEY,
     Name VARCHAR(100),
     Address VARCHAR(100),
-    Phone_Number INT,
+    Phone_Number VARCHAR(32),
     Establishment_Date DATE,
     Type VARCHAR(100),
     Departments VARCHAR(100),
@@ -28,7 +28,7 @@ CREATE TABLE Manager (
     L_Name VARCHAR(100),
     Age INT,
     Date_of_Birth DATE,
-    Phone_Number INT,
+    Phone_Number VARCHAR(32),
     Salary INT
 );
 
@@ -50,7 +50,7 @@ CREATE TABLE N_Staff (
     L_Name VARCHAR(100),
     Age INT,
     Date_of_Birth DATE,
-    Phone_Number INT,
+    Phone_Number VARCHAR(32),
     Salary INT,
     Departments VARCHAR(100)
 );
@@ -73,7 +73,7 @@ CREATE TABLE Nurse (
     L_Name VARCHAR(100),
     Age INT,
     Date_of_Birth DATE,
-    Phone_Number INT,
+    Phone_Number VARCHAR(32),
     Salary INT,
     Departments VARCHAR(100),
     Shifts VARCHAR(100)
@@ -97,12 +97,14 @@ CREATE TABLE Doctor (
     L_Name VARCHAR(100),
     Age INT,
     Date_of_Birth DATE,
-    Phone_Number INT,
-    Specialty VARCHAR(100),
-    Salary INT
+    Phone_Number VARCHAR(32),
+    Salary INT,
+    Department VARCHAR(100),
+    Shift VARCHAR(100),
+    Specialty VARCHAR(100)
 );
 
-INSERT INTO Doctor VALUES
+INSERT INTO Doctor (ID, F_Name, L_Name, Age, Date_of_Birth, Phone_Number, Salary, Department, Shift, Specialty) VALUES
 (1, 'William', 'Brown', 45, '1978-05-05', 912345001, 120000, 'Cardiology', 'Day', 'Cardiologist'),
 (2, 'Emily', 'Smith', 38, '1985-07-12', 912345002, 115000, 'Neurology', 'Night', 'Neurologist'),
 (3, 'Sophia', 'Johnson', 40, '1983-03-19', 912345003, 118000, 'Pediatrics', 'Day', 'Pediatrician'),
@@ -121,12 +123,12 @@ CREATE TABLE Patient (
     L_Name VARCHAR(100),
     Age INT,
     Date_of_Birth DATE,
-    Phone_Number INT,
+    Phone_Number VARCHAR(32),
     Address VARCHAR(150),
     Gender VARCHAR(10)
 );
 
-INSERT INTO Patient VALUES
+INSERT INTO Patient (ID, F_Name, L_Name, Age, Date_of_Birth, Phone_Number, Address) VALUES
 (1, 'Michael', 'Brown', 25, '1998-02-14', 912345201, 'Cardiology'),
 (2, 'Emily', 'Davis', 30, '1993-04-10', 912345202, 'Neurology'),
 (3, 'Jacob', 'Wilson', 22, '2001-08-19', 912345203, 'Pediatrics'),
@@ -145,7 +147,7 @@ CREATE TABLE Receptionist (
     L_Name VARCHAR(100),
     Age INT,
     Date_of_Birth DATE,
-    Phone_Number INT,
+    Phone_Number VARCHAR(32),
     Salary INT,
     Shift VARCHAR(50)
 );
