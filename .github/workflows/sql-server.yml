@@ -1,0 +1,57 @@
+name: SQL Server smoke test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Load the schema and check sample data
+        run: |
+          set -euo pipefail
+          export SQLCMDPASSWORD="Ci!Aa1$(openssl rand -hex 16)"
+          echo "::add-mask::$SQLCMDPASSWORD"
+          export MSSQL_SA_PASSWORD="$SQLCMDPASSWORD"
+          export ACCEPT_EULA=Y
+          export MSSQL_PID=Developer
+          trap 'docker rm -f hospital-sql >/dev/null 2>&1 || true' EXIT
+
+          docker run -d --name hospital-sql \
+            -e ACCEPT_EULA -e MSSQL_PID -e MSSQL_SA_PASSWORD -e SQLCMDPASSWORD \
+            mcr.microsoft.com/mssql/server:2022-latest
+
+          sqlcmd() {
+            docker exec -i hospital-sql /opt/mssql-tools18/bin/sqlcmd \
+              -S localhost -U sa -C -b -l 3 "$@"
+          }
+
+          for attempt in {1..30}; do
+            if sqlcmd -Q 'SET NOCOUNT ON; SELECT 1;' >/dev/null 2>&1; then
+              break
+            fi
+            sleep 2
+          done
+
+          sqlcmd -Q 'CREATE DATABASE HospitalTest;'
+          { cat sql/project.sql; printf '\nGO\n'; } | sqlcmd -d HospitalTest
+          sqlcmd -d HospitalTest <<'SQL'
+          DECLARE @linkedAdmissions int;
+          SELECT @linkedAdmissions = COUNT(*)
+          FROM dbo.Admission AS a
+          JOIN dbo.Patient AS p ON p.ID = a.Patient_ID
+          JOIN dbo.Doctor AS d ON d.ID = a.Doctor_ID;
+          IF @linkedAdmissions = 0
+            THROW 50000, 'Expected a linked admission in the sample data.', 1;
+          SELECT @linkedAdmissions AS LinkedAdmissions;
+          GO
+          SQL
