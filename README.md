@@ -10,6 +10,19 @@ A Microsoft SQL Server schema developed for an undergraduate Database Systems co
 
 To inspect the implementation in SQL Server Management Studio, open the SQL script and select an empty development database before executing it. The script creates tables and inserts sample rows in the selected database.
 
+## Database smoke test
+
+GitHub Actions starts a temporary SQL Server 2022 container and loads
+`sql/project.sql` into an empty database. It runs the following query and
+requires at least one linked admission in the sample data.
+
+```sql
+SELECT COUNT(*) AS LinkedAdmissions
+FROM dbo.Admission AS a
+JOIN dbo.Patient AS p ON p.ID = a.Patient_ID
+JOIN dbo.Doctor AS d ON d.ID = a.Doctor_ID;
+```
+
 ## Reuse
 
 This project is provided for educational purposes. You may reuse or modify the code with proper attribution.
