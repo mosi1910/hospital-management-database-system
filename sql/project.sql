@@ -128,17 +128,17 @@ CREATE TABLE Patient (
     Gender VARCHAR(10)
 );
 
-INSERT INTO Patient (ID, F_Name, L_Name, Age, Date_of_Birth, Phone_Number, Address) VALUES
-(1, 'Michael', 'Brown', 25, '1998-02-14', 912345201, 'Cardiology'),
-(2, 'Emily', 'Davis', 30, '1993-04-10', 912345202, 'Neurology'),
-(3, 'Jacob', 'Wilson', 22, '2001-08-19', 912345203, 'Pediatrics'),
-(4, 'Sophia', 'Miller', 35, '1988-01-25', 912345204, 'Oncology'),
-(5, 'Lucas', 'Martinez', 29, '1994-09-05', 912345205, 'Dermatology'),
-(6, 'Grace', 'Taylor', 27, '1996-07-20', 912345206, 'Orthopedics'),
-(7, 'Zoe', 'Anderson', 33, '1990-03-12', 912345207, 'Gynecology'),
-(8, 'Oliver', 'Thomas', 40, '1983-11-07', 912345208, 'Radiology'),
-(9, 'Liam', 'Jackson', 45, '1978-05-01', 912345209, 'Emergency'),
-(10, 'Mia', 'White', 32, '1991-12-15', 912345210, 'Urology');
+INSERT INTO Patient (ID, F_Name, L_Name, Age, Date_of_Birth, Phone_Number, Address, Gender) VALUES
+(1, 'Michael', 'Brown', 25, '1998-02-14', 912345201, '12 Oak St', 'Male'),
+(2, 'Emily', 'Davis', 30, '1993-04-10', 912345202, '34 Maple St', 'Female'),
+(3, 'Jacob', 'Wilson', 22, '2001-08-19', 912345203, '56 Pine St', 'Male'),
+(4, 'Sophia', 'Miller', 35, '1988-01-25', 912345204, '78 Cedar St', 'Female'),
+(5, 'Lucas', 'Martinez', 29, '1994-09-05', 912345205, '90 Elm St', 'Male'),
+(6, 'Grace', 'Taylor', 27, '1996-07-20', 912345206, '21 Birch St', 'Female'),
+(7, 'Zoe', 'Anderson', 33, '1990-03-12', 912345207, '43 Walnut St', 'Female'),
+(8, 'Oliver', 'Thomas', 40, '1983-11-07', 912345208, '65 Spruce St', 'Male'),
+(9, 'Liam', 'Jackson', 45, '1978-05-01', 912345209, '87 Cherry St', 'Male'),
+(10, 'Mia', 'White', 32, '1991-12-15', 912345210, '109 Main St', 'Female');
 
 
 CREATE TABLE Receptionist (
